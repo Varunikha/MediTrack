@@ -1,0 +1,60 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# SQLite databases and lock/journal files (never commit local patient DB)
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+meditrack.db
+
+# Patient uploads & generated medical documents
+uploads/
+uploads/**
+
+# FAISS indexes & local vector stores
+data/vector_store/
+*.faiss
+*.index
+
+# Downloaded raw datasets & temporary/cached model weights
+*.csv
+datasets/
+data/raw/
+.cache/
+.huggingface/
+
+# Secrets, environment files, & Streamlit secrets
+.env
+.env.*
+.streamlit/secrets.toml
+*.pem
+*.key
+*credentials*
+
+# Logs, temporary & backup files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# OS artifacts
+.DS_Store
+Thumbs.db

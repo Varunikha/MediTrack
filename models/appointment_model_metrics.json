@@ -1,0 +1,182 @@
+{
+  "model_version": "rf-noshow-v1.0",
+  "algorithm": "RandomForestClassifier",
+  "trained_at": "2026-12-15T16:26:00+00:00",
+  "dataset": "KaggleV2-May-2016.csv",
+  "cleaning_report": {
+    "raw_rows": 110527,
+    "dropped_missing_core": 0,
+    "dropped_invalid_age": 6,
+    "dropped_negative_lead_time": 5,
+    "dropped_duplicates": 0,
+    "retained_rows": 110516,
+    "excluded_columns": [
+      "Gender",
+      "Scholarship",
+      "Neighbourhood",
+      "Hipertension",
+      "Diabetes",
+      "Alcoholism",
+      "Handcap"
+    ]
+  },
+  "train_rows": 88412,
+  "test_rows": 22104,
+  "positive_rate": 0.2019,
+  "feature_columns": [
+    "lead_time_days",
+    "log_lead_time_days",
+    "is_same_day_booking",
+    "is_long_lead_time",
+    "scheduled_hour",
+    "scheduled_day_of_week",
+    "appointment_day_of_week",
+    "is_monday_appointment",
+    "is_weekend_appointment",
+    "sms_received",
+    "sms_x_lead_time",
+    "prior_appointments",
+    "prior_completed",
+    "prior_no_shows",
+    "prior_no_show_rate",
+    "days_since_last_appointment",
+    "is_first_recorded_visit"
+  ],
+  "metrics_default_0_50": {
+    "threshold": 0.5,
+    "accuracy": 0.803,
+    "precision": 0.6236,
+    "recall": 0.0605,
+    "f1_score": 0.1103,
+    "roc_auc": 0.7342,
+    "brier_score": 0.142,
+    "confusion_matrix": [
+      [
+        17479,
+        163
+      ],
+      [
+        4192,
+        270
+      ]
+    ],
+    "tn_fp_fn_tp": {
+      "tn": 17479,
+      "fp": 163,
+      "fn": 4192,
+      "tp": 270
+    }
+  },
+  "metrics_optimal_threshold": {
+    "threshold": 0.27,
+    "accuracy": 0.6875,
+    "precision": 0.343,
+    "recall": 0.5988,
+    "f1_score": 0.4362,
+    "roc_auc": 0.7342,
+    "brier_score": 0.142,
+    "confusion_matrix": [
+      [
+        12525,
+        5117
+      ],
+      [
+        1790,
+        2672
+      ]
+    ],
+    "tn_fp_fn_tp": {
+      "tn": 12525,
+      "fp": 5117,
+      "fn": 1790,
+      "tp": 2672
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "log_lead_time_days",
+      "label": "Log-scaled lead time",
+      "importance": 0.2061
+    },
+    {
+      "feature": "lead_time_days",
+      "label": "Booking lead time (days)",
+      "importance": 0.17256
+    },
+    {
+      "feature": "is_same_day_booking",
+      "label": "Same-day booking indicator",
+      "importance": 0.16747
+    },
+    {
+      "feature": "days_since_last_appointment",
+      "label": "Days since previous visit",
+      "importance": 0.08418
+    },
+    {
+      "feature": "scheduled_hour",
+      "label": "Hour appointment was booked",
+      "importance": 0.07463
+    },
+    {
+      "feature": "prior_no_show_rate",
+      "label": "Historical missed-appointment ratio",
+      "importance": 0.05545
+    },
+    {
+      "feature": "prior_no_shows",
+      "label": "Prior missed appointments",
+      "importance": 0.04243
+    },
+    {
+      "feature": "is_long_lead_time",
+      "label": "Extended lead time (>= 14 days)",
+      "importance": 0.03835
+    },
+    {
+      "feature": "sms_x_lead_time",
+      "label": "Reminder status x lead time interaction",
+      "importance": 0.03623
+    },
+    {
+      "feature": "scheduled_day_of_week",
+      "label": "Day of week booked",
+      "importance": 0.02729
+    },
+    {
+      "feature": "appointment_day_of_week",
+      "label": "Appointment day of week",
+      "importance": 0.02474
+    },
+    {
+      "feature": "prior_completed",
+      "label": "Prior completed visits",
+      "importance": 0.02374
+    },
+    {
+      "feature": "prior_appointments",
+      "label": "Prior recorded visits",
+      "importance": 0.02194
+    },
+    {
+      "feature": "sms_received",
+      "label": "Reminder SMS sent",
+      "importance": 0.01561
+    },
+    {
+      "feature": "is_monday_appointment",
+      "label": "Monday appointment indicator",
+      "importance": 0.00537
+    },
+    {
+      "feature": "is_first_recorded_visit",
+      "label": "First recorded visit indicator",
+      "importance": 0.00389
+    },
+    {
+      "feature": "is_weekend_appointment",
+      "label": "Weekend appointment indicator",
+      "importance": 0.0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "project": "MediTrack",
+  "ai": {
+    "runtime": "ollama",
+    "chat_endpoint": "http://localhost:11434/api/chat",
+    "default_model": "qwen3:4b",
+    "backup_model": "llama3.2:3b",
+    "timeout_seconds": 60.0,
+    "allow_backup_fallback": false,
+    "agents": {
+      "agent_1": {
+        "runtime": "ollama",
+        "model": "qwen3:4b",
+        "backup_model": "llama3.2:3b",
+        "chat_endpoint": "http://localhost:11434/api/chat",
+        "structured_output": true
+      },
+      "agent_2": {
+        "runtime": "ollama",
+        "model": "qwen3:4b",
+        "backup_model": "llama3.2:3b",
+        "chat_endpoint": "http://localhost:11434/api/chat",
+        "structured_output": true
+      },
+      "agent_3": {
+        "runtime": "ollama",
+        "model": "qwen3:4b",
+        "backup_model": "llama3.2:3b",
+        "chat_endpoint": "http://localhost:11434/api/chat",
+        "structured_output": true
+      },
+      "agent_4": {
+        "runtime": "ollama",
+        "model": "qwen3:4b",
+        "backup_model": "llama3.2:3b",
+        "chat_endpoint": "http://localhost:11434/api/chat",
+        "structured_output": true
+      }
+    }
+  }
+}
