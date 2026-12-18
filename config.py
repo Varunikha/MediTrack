@@ -13,7 +13,7 @@ OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
 DEFAULT_MODEL = "qwen3:4b"
 BACKUP_MODEL = "llama3.2:3b"
 DEFAULT_TIMEOUT_SECONDS = 60.0
-AGENT_IDS: tuple[str, ...] = ("agent_1", "agent_2", "agent_3", "agent_4")
+AGENT_IDS: tuple[str, ...] = ("agent_1", "agent_3", "agent_4")
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
@@ -71,7 +71,7 @@ class MediTrackConfig:
     def get_agent(self, agent_name: str, *, use_backup: bool = False) -> AgentConfig:
         """Return the configuration for a named MediTrack agent.
 
-        By default all four MediTrack agents use ``qwen3:4b``. Pass
+        By default all three MediTrack agents use ``qwen3:4b``. Pass
         ``use_backup=True`` to explicitly select the optional backup model.
         """
         if agent_name not in self.agents:
@@ -101,7 +101,7 @@ def _build_default_agents(
     backup_model: str,
     raw_agents: dict[str, Any] | None = None,
 ) -> dict[str, AgentConfig]:
-    """Build configurations for all four MediTrack AI agents."""
+    """Build configurations for all three MediTrack AI agents."""
     raw_agents = raw_agents or {}
     agent_names = list(AGENT_IDS)
     for key in raw_agents:

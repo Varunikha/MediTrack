@@ -70,7 +70,7 @@ MediTrack implements **exactly three AI agents** sharing a unified SQLite databa
 +------------------------------------+  +---------------------------------+
 ```
 
-Note on agent IDs in code/config: `meditrack_config.json` defines slots `agent_1` (Prescription Intelligence), `agent_3` (Predictive Appointment Guardian), and `agent_4` (Personal Health Memory), all configured to use `qwen3:4b` at `http://localhost:11434/api/chat` (`agent_2` is a reserved configuration slot only—no fourth agent or coordinator is implemented).
+Note on agent IDs in code/config: `meditrack_config.json` and `config.py` configure the three implemented agents—`agent_1` (Prescription Intelligence), `agent_3` (Predictive Appointment Guardian), and `agent_4` (Personal Health Memory)—all using `qwen3:4b` at `http://localhost:11434/api/chat`.
 
 ---
 

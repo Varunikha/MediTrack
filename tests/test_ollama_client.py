@@ -41,7 +41,7 @@ class _FakeHTTPResponse:
 
 
 class ConfigTests(unittest.TestCase):
-    def test_defaults_and_four_agents_use_qwen3_4b(self) -> None:
+    def test_defaults_and_three_agents_use_qwen3_4b(self) -> None:
         cfg = load_config()
         self.assertEqual(cfg.runtime, MODEL_RUNTIME)
         self.assertEqual(cfg.runtime, "ollama")
@@ -53,7 +53,8 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(cfg.backup_model, "llama3.2:3b")
         self.assertFalse(cfg.allow_backup_fallback)
 
-        self.assertEqual(len(cfg.agents), 4)
+        self.assertEqual(len(cfg.agents), 3)
+        self.assertEqual(tuple(cfg.agents.keys()), ("agent_1", "agent_3", "agent_4"))
         for agent_id in AGENT_IDS:
             agent = cfg.get_agent(agent_id)
             self.assertEqual(agent.runtime, "ollama")
@@ -120,7 +121,7 @@ class OllamaClientTests(unittest.TestCase):
                 }
             )
 
-        client = OllamaClient.from_config(agent_name="agent_2")
+        client = OllamaClient.from_config(agent_name="agent_3")
         with mock.patch("urllib.request.urlopen", side_effect=fake_urlopen):
             result = client.chat_json(
                 [{"role": "user", "content": "Health check"}],
